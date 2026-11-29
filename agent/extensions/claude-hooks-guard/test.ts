@@ -133,7 +133,8 @@ env("deny", "env.exe");
 env("deny", "C:\\Git\\usr\\bin\\env.exe");
 
 decision("deny", "grep -r foo .");
-decision("deny", "ls");
+// ls runs as typed: a deny cost one call each time.
+decision("allow", "ls -la");
 rewrite("fd --glob x .", "find . -name x");
 rewrite("fd --glob '*.ts' src", "find src -name '*.ts'");
 decision("allow", "find . -maxdepth 3");
@@ -149,19 +150,19 @@ decision("allow", "cat f | sed s/a/b/");
 decision("allow", "cat f |& grep x");
 decision("allow", "ps aux | (grep x)");
 decision("deny", "true; (grep foo f)");
-decision("deny", "(ls)");
+decision("deny", "(grep foo f)");
 decision("deny", "ps aux | (true; grep x)");
 decision("deny", "true || grep foo f");
 decision("deny", "true && grep foo f");
-decision("deny", "bash -c 'ls -la'");
-decision("deny", "command ls");
-decision("deny", "env ls");
-decision("deny", "FOO=1 ls");
-decision("deny", "/bin/ls -la");
-decision("deny", "if ls; then echo x; fi");
-decision("deny", "while ls; do :; done");
+decision("deny", "bash -c 'grep foo f'");
+decision("deny", "command grep foo f");
+decision("deny", "env grep foo f");
+decision("deny", "FOO=1 grep foo f");
+decision("deny", "/usr/bin/grep foo f");
+decision("deny", "if grep foo f; then echo x; fi");
+decision("deny", "while grep foo f; do :; done");
 decision("deny", "! grep foo f");
-decision("deny", "if FOO=1 /bin/ls; then :; fi");
+decision("deny", "if FOO=1 /usr/bin/grep foo f; then :; fi");
 decision("allow", "if rg foo; then echo x; fi");
 
 gh("deny", "gh pr view 12");
@@ -280,8 +281,8 @@ env("deny", "ENV");
 env("deny", "C:\\Git\\usr\\bin\\PRINTENV.EXE");
 gh("deny", "GH.EXE pr view 1");
 gh("allow", "GH.EXE pr view 1 --json title");
-decision("deny", "LS");
-decision("deny", "BASH -c 'ls -la'");
+decision("deny", "GREP foo f");
+decision("deny", "BASH -c 'grep foo f'");
 
 // A modern tool that is not installed gets no rewrite and no deny: the classic command runs.
 setInstalledTools([]);
@@ -302,7 +303,7 @@ setInstalledTools(["rg"]);
 decision("deny", "grep -r foo .");
 decision("allow", "ls");
 setInstalledTools(["eza"]);
-decision("deny", "ls");
+decision("allow", "ls");
 decision("allow", "grep -r foo .");
 
 // PATH lookup, with no override: a stub `sd` in a temp dir is found, `fd` is not.
@@ -356,7 +357,7 @@ await run("deny", "bash", '"C:\\Program Files\\Git\\cmd\\git.exe" reset --hard H
 await run("deny", "bash", '& "C:\\Program Files\\Git\\cmd\\git.exe" reset --hard HEAD');
 await run("deny", "bash", 'if "C:\\Program Files\\Git\\cmd\\git.exe" clean -fd; then :; fi');
 await run("deny", "bash", "GH pr view 12");
-await run("deny", "bash", "BASH -c 'ls -la'");
+await run("deny", "bash", "BASH -c 'grep foo f'");
 await run("deny", "bash", "ENV");
 await run("allow", "bash", '"C:\\Program Files\\Git\\cmd\\git.exe" status -sb');
 await run("allow", "bash", '"C:\\Program Files\\PowerShell\\7\\pwsh.exe" -NoProfile -Command \'git status -sb\'');

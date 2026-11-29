@@ -288,7 +288,6 @@ export function enforceModernCli(command: string, parsed: Parsed = readCommand(c
     if (parsed.separators[i] === "|" || parsed.separators[i] === "|&") continue;
     const first = parsed.segments[i].split(/\s+/)[0];
     if (first === "grep" && have("rg")) return deny('Use rg instead of grep. Example: rg -n "pattern" path');
-    if (first === "ls" && have("eza")) return deny("Use eza instead of ls. Example: eza -la --git");
   }
   return ALLOW;
 }

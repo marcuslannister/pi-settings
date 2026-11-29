@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `claude-hooks-guard` no longer denies `ls`; the command runs as typed. In Claude Code the same deny cost one extra call for 84 of 282 `ls` calls in 30 days. `grep` stays denied. `test.ts` uses `grep` for the parser cases that used `ls`.
 - Record seen changelog versions in `agent/settings.json`: Pi `1.7.0`, plus user-scope `pi-mcp-adapter` `7.0.1`, `nowledge-mem-pi` `0.8.24`, and `@narumitw/pi-statusline` `0.51.6`.
 - Stop `claude-hooks-guard` from reading a heredoc body as commands. `readCommand` first drops the body and end word of each heredoc, so `cat >> f <<'EOF'` with a body line that starts with `set`, `env`, or `export` is no longer denied as an environment dump (the same for the git, `gh`, and modern-CLI guards). A body stays checked when the command runs a shell or a script anywhere (`sh`, `bash`, `ssh`, `su`, `sudo -i`, `sudo -s`, `source`, `eval`, `. file`, `./file`, `/path/file.sh`; any letter case), so a body that a later `bash /tmp/fix.sh` runs is still read. An unquoted body keeps its lines with `$` or a backtick, because they expand. A `\` at the end of a line joins the next line first, and an end word with quotes inside (`E"O"F`) is the word without them.
 
