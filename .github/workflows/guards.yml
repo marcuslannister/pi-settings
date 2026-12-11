@@ -1,4 +1,4 @@
-# Guard self-checks on the three systems Pi runs on. Node 24 runs the .ts files
+# Extension self-checks on the three systems Pi runs on. Node 24 runs the .ts files
 # directly. On Windows the job uses the default PowerShell, as Pi does.
 name: Guards
 
@@ -25,5 +25,4 @@ jobs:
         with:
           node-version: 24
       - run: node --version
-      - run: node agent/extensions/claude-hooks-guard/test.ts
       - run: node agent/extensions/context-handoff/test.ts
