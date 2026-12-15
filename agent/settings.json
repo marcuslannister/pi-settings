@@ -12,11 +12,11 @@
     }
   },
   "packages": [
-    "npm:@narumitw/pi-statusline",
     "npm:pi-mcp-adapter",
     "git:github.com/DietrichGebert/ponytail",
     "npm:nowledge-mem-pi",
-    "npm:pi-web-search"
+    "npm:pi-web-search",
+    "npm:pi-powerline-footer"
   ],
   "showHardwareCursor": false,
   "extensions": [
@@ -25,6 +25,8 @@
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "7.0.1",
     "{\"source\":\"npm:nowledge-mem-pi\",\"scope\":\"user\"}": "0.8.25",
-    "{\"source\":\"npm:@narumitw/pi-statusline\",\"scope\":\"user\"}": "0.51.9"
-  }
+    "{\"source\":\"npm:@narumitw/pi-statusline\",\"scope\":\"user\"}": "0.51.9",
+    "{\"source\":\"npm:pi-powerline-footer\",\"scope\":\"user\"}": "0.22.0"
+  },
+  "powerline": "default"
 }

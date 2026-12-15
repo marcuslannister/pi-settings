@@ -22,6 +22,8 @@ agent/*
 !agent/extensions/*
 !agent/extensions/context-handoff/
 !agent/extensions/context-handoff/*
+!agent/extensions/powerline-footer/
+!agent/extensions/powerline-footer/theme.json
 
 # CI
 !.github/
