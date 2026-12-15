@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.10.0",
   "theme": "light",
   "defaultProvider": "openrouter",
   "defaultModel": "deepseek/deepseek-v4-flash-0731",
@@ -24,7 +24,7 @@
   ],
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "7.0.1",
-    "{\"source\":\"npm:nowledge-mem-pi\",\"scope\":\"user\"}": "0.8.24",
-    "{\"source\":\"npm:@narumitw/pi-statusline\",\"scope\":\"user\"}": "0.51.6"
+    "{\"source\":\"npm:nowledge-mem-pi\",\"scope\":\"user\"}": "0.8.25",
+    "{\"source\":\"npm:@narumitw/pi-statusline\",\"scope\":\"user\"}": "0.51.9"
   }
 }
