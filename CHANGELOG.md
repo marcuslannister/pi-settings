@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Set Powerline's Working Vibe to `theme`.
 - Replace Pi Statusline with Pi Powerline Footer and add a Modus Operandi Tinted palette with emoji icons.
 - Remove the `claude-hooks-guard` and Orca status, startup prefill, and titlebar spinner extensions. Keep the `context-handoff` check in CI.
 - Record seen changelog versions in `agent/settings.json`: Pi `1.7.0`, plus user-scope `pi-mcp-adapter` `7.0.1`, `nowledge-mem-pi` `0.8.24`, and `@narumitw/pi-statusline` `0.51.6`.

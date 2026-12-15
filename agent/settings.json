@@ -28,5 +28,6 @@
     "{\"source\":\"npm:@narumitw/pi-statusline\",\"scope\":\"user\"}": "0.51.9",
     "{\"source\":\"npm:pi-powerline-footer\",\"scope\":\"user\"}": "0.22.0"
   },
+  "workingVibe": "theme",
   "powerline": "default"
 }
