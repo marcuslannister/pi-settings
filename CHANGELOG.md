@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `AGENTS.md` and `docs/agents/domain.md` name `GLOSSARY.md`, not `CONTEXT.md`, as the glossary file, and `.gitignore` allows it.
 - Set Powerline's Working Vibe to `theme`.
 - Replace Pi Statusline with Pi Powerline Footer and add a Modus Operandi Tinted palette with emoji icons.
 - Remove the `claude-hooks-guard` and Orca status, startup prefill, and titlebar spinner extensions. Keep the `context-handoff` check in CI.
